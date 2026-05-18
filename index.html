@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>คำนวณฟิลเลอร์น้องชาย | Avalyn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: "Prompt", sans-serif;
+        background: #111;
+        padding: 25px;
+        max-width: 500px;
+        margin: auto;
+        color: #fff;
+    }
+
+    .site-logo {
+        width: 100px;
+        display: block;
+        margin: 0 auto 25px;
+        filter: drop-shadow(0 8px 14px rgba(255,215,0,0.35));
+    }
+
+    .box {
+        background: rgba(20,20,20,0.85);
+        padding: 28px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,215,0,0.25);
+        box-shadow: 0 0 28px rgba(255,215,0,0.15);
+        backdrop-filter: blur(6px);
+    }
+
+    h1, h2 {
+        text-align: center;
+        margin: 0;
+        color: #f7d56d;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-weight: 300;
+    }
+
+    label {
+        display: block;
+        font-weight: 300;
+        margin-bottom: 6px;
+        color: #f1f1f1;
+        font-size: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #444;
+        background: #222;
+        color: #fff;
+        font-size: 16px;
+        margin-bottom: 18px;
+        box-sizing: border-box;
+        transition: all .25s;
+        font-family: "Prompt", sans-serif;
+    }
+
+    input:focus, select:focus {
+        border-color: #f7d56d;
+        box-shadow: 0 0 12px rgba(255,215,0,0.35);
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f9e59b, #d4a437, #b8860b);
+        color: #111;
+        font-weight: bold;
+        font-size: 17px;
+        font-family: "Prompt", sans-serif;
+        cursor: pointer;
+        transition: 0.25s;
+        box-shadow: 0 4px 14px rgba(255,215,0,0.35);
+    }
+
+    button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,215,0,0.45);
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    #result {
+        margin-top: 22px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #f9e59b;
+        text-shadow: 0 0 6px rgba(255,215,0,0.4);
+        text-align: center;
+        min-height: 30px;
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 18px;
+        }
+        .box {
+            padding: 22px;
+        }
+        button {
+            font-size: 16px;
+        }
+    }
+
+    /* ===================== FOOTER STYLE ===================== */
+    .footer {
+        margin-top: 35px;
+        padding: 28px 20px;
+        background: linear-gradient(90deg, #d4a437, #f9e59b, #d4a437);
+        border-radius: 16px;
+        color: #111;
+        box-shadow: 0 0 22px rgba(255,215,0,0.35);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-col {
+        flex: 1;
+        min-width: 140px;
+    }
+
+    .footer h3 {
+        margin-bottom: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .footer p {
+        margin: 4px 0;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .footer p b {
+        color: #000;
+    }
+
+    @media (max-width: 600px) {
+        .footer {
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<img src="logo.png" alt="Avalyn Clinic Logo" class="site-logo" loading="lazy">
+
+<div class="box">
+
+    <h1>คำนวณฟิลเลอร์น้องชาย</h1>
+    <h2>Avalyn Clinic</h2>
+
+    <label>โปรดเลือกขนาดน้องชายปัจจุบัน</label>
+    <select id="inputType" onchange="toggleInput()">
+        <option value="circ">รู้เส้นรอบวงเดิม</option>
+        <option value="condom">รู้ไซส์ถุงยาง</option>
+    </select>
+
+    <div id="circInput">
+        <label>เส้นรอบวงเดิม (ซม.)</label>
+        <input id="Cc" type="number" step="0.01" min="0.01" placeholder="เช่น 10.5">
+    </div>
+
+    <div id="condomInput" style="display:none;">
+        <label>ไซส์ถุงยาง</label>
+        <select id="condomSize">
+            <option value="">เลือกไซส์</option>
+            <option value="49">49 mm</option>
+            <option value="52">52 mm</option>
+            <option value="54">54 mm</option>
+            <option value="56">56 mm</option>
+            <option value="58">58 mm</option>
+        </select>
+    </div>
+
+    <hr style="border: 1px solid rgba(255,215,0,0.25); margin: 25px 0;">
+
+    <label>ต้องการตั้งเป้าขนาดเป็น</label>
+    <select id="targetType" onchange="toggleTarget()">
+        <option value="circTarget">เส้นรอบวง</option>
+        <option value="condomTarget">ไซส์ถุงยาง</option>
+    </select>
+
+    <div id="circTargetInput">
+        <label>เส้นรอบวงเป้าหมาย (ซม.)</label>
+        <input id="Ct" type="number" step="0.01" min="0.01" placeholder="เช่น 12.0">
+    </div>
+
+    <div id="condomTargetInput" style="display:none;">
+        <label>ไซส์ถุงยางเป้าหมาย</label>
+        <select id="condomTargetSize">
+            <option value="">เลือกไซส์</option>
+            <option value="49">49 mm</option>
+            <option value="52">52 mm</option>
+            <option value="54">54 mm</option>
+            <option value="56">56 mm</option>
+            <option value="58">58 mm</option>
+        </select>
+    </div>
+
+    <label>ความยาวที่ไม่รวมส่วนหัว (ซม.)</label>
+    <input id="L" type="number" step="0.01" min="0.01" placeholder="เช่น 10.0">
+
+    <button type="button" onclick="calc()">คำนวณ</button>
+
+    <div id="result"></div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-col">
+        <h3>Avalyn Clinic เชียงราย</h3>
+        <p>💬 Line: <b>@avalynclinic</b></p>
+        <p>📘 FB: <b>Avalyn Clinic เชียงราย</b></p>
+        <p>📞 โทร: <b>062-961-7227</b></p>
+    </div>
+
+    <div class="footer-col">
+        <h3>Avalyn Clinic สาขาลำปาง</h3>
+        <p>💬 Line: <b>@avalynclinic_lp</b></p>
+        <p>📘 FB: <b>Avalyn Clinic สาขาลำปาง</b></p>
+        <p>📞 โทร: <b>082-929-0209</b></p>
+    </div>
+
+    <div class="footer-col">
+        <h3>Website</h3>
+        <p>🌐 <b>www.avalynclinic.com</b></p>
+    </div>
+</div>
+
+<script>
+function toggleInput() {
+    const type = document.getElementById("inputType").value;
+    document.getElementById("circInput").style.display = (type === "circ") ? "block" : "none";
+    document.getElementById("condomInput").style.display = (type === "condom") ? "block" : "none";
+    // Clear ค่าเก่าเมื่อสลับโหมด
+    document.getElementById("Cc").value = "";
+    document.getElementById("condomSize").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+
+function toggleTarget() {
+    const type = document.getElementById("targetType").value;
+    document.getElementById("circTargetInput").style.display = (type === "circTarget") ? "block" : "none";
+    document.getElementById("condomTargetInput").style.display = (type === "condomTarget") ? "block" : "none";
+    // Clear ค่าเก่าเมื่อสลับโหมด
+    document.getElementById("Ct").value = "";
+    document.getElementById("condomTargetSize").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+
+function condomToCirc(size) {
+    if (!size) return null;
+    return (parseFloat(size) * 2) / 10;
+}
+
+function calc() {
+    let Cc, Ct;
+    const resultEl = document.getElementById("result");
+    const btn = document.querySelector("button");
+
+    // Disable ปุ่มระหว่างคำนวณ
+    btn.disabled = true;
+    btn.textContent = "กำลังคำนวณ...";
+
+    const inputType = document.getElementById("inputType").value;
+    if (inputType === "circ") {
+        Cc = parseFloat(document.getElementById("Cc").value);
+    } else {
+        const val = document.getElementById("condomSize").value;
+        if (!val) {
+            showResult("กรุณาเลือกไซส์ถุงยางปัจจุบันก่อนนะคะ 💛");
+            return;
+        }
+        Cc = condomToCirc(val);
+    }
+
+    const targetType = document.getElementById("targetType").value;
+    if (targetType === "circTarget") {
+        Ct = parseFloat(document.getElementById("Ct").value);
+    } else {
+        const val = document.getElementById("condomTargetSize").value;
+        if (!val) {
+            showResult("กรุณาเลือกไซส์ถุงยางเป้าหมายก่อนนะคะ 💛");
+            return;
+        }
+        Ct = condomToCirc(val);
+    }
+
+    const L = parseFloat(document.getElementById("L").value);
+
+    // Validation: ค่าว่าง
+    if (isNaN(Cc) || isNaN(Ct) || isNaN(L)) {
+        showResult("กรอกข้อมูลให้ครบก่อนนะคะ 💛");
+        return;
+    }
+
+    // Validation: ค่าต้องมากกว่า 0
+    if (Cc <= 0 || Ct <= 0 || L <= 0) {
+        showResult("ค่าทุกช่องต้องมากกว่า 0 นะคะ 💛");
+        return;
+    }
+
+    // Validation: ค่าสูงสุดที่สมเหตุสมผล
+    if (Cc > 50 || Ct > 50) {
+        showResult("เส้นรอบวงดูเหมือนจะมากเกินไปนะคะ กรุณาตรวจสอบอีกครั้ง 💛");
+        return;
+    }
+    if (L > 30) {
+        showResult("ความยาวดูเหมือนจะมากเกินไปนะคะ กรุณาตรวจสอบอีกครั้ง 💛");
+        return;
+    }
+
+    // Validation: เป้าหมายต้องใหญ่กว่าเดิม
+    if (Ct <= Cc) {
+        showResult("เส้นรอบวงเป้าหมายต้องใหญ่กว่าเดิมนะคะ 😅");
+        return;
+    }
+
+    const V = (L * (Ct * Ct - Cc * Cc)) / (4 * Math.PI);
+    showResult("ต้องใช้ประมาณ <b>" + V.toFixed(2) + " cc</b>");
+
+    function showResult(msg) {
+        resultEl.innerHTML = msg;
+        btn.disabled = false;
+        btn.textContent = "คำนวณ";
+        // Scroll ไปที่ผลลัพธ์อัตโนมัติบนมือถือ
+        resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+</script>
+
+</body>
+</html>
